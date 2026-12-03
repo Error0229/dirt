@@ -5,9 +5,9 @@
 <h1 align="center">Dirt</h1>
 
 <p align="center">
-  <strong>Do I Remember That?</strong><br>
-  Catch a thought in under two seconds, typed or said.<br>
-  Plain notes with <code>#tags</code>, synced between your computer and your phone, encrypted on your devices.
+  <strong>Catch a thought before it's gone.</strong><br>
+  Saved in under two seconds from your computer, your phone or your terminal.<br>
+  Encrypted on your devices, so nobody else can read it, not even our server.
 </p>
 
 <p align="center">
@@ -28,39 +28,71 @@
   <img src="docs/screenshots/hero-light.png" alt="Dirt on the desktop with a note open, beside the Android app's list of notes">
 </picture>
 
-## Why Dirt
+Dirt ("Do I Remember That?") does one job: it catches a thought the moment
+you have it, keeps it private, and gives it back on your other devices. It
+is as quick as the notes app on your phone, and the server it syncs
+through cannot read a word you write.
 
-Most thoughts are lost in the few seconds it takes to open an app, find
-the right folder and start typing. Dirt is built so that capturing is
-faster than forgetting:
+## Wherever the thought comes to you
 
-- **A page that is always ready.** Open Dirt and start typing. The first
-  key makes the note and it saves itself as you go. No titles, folders or
-  formatting.
-- **Capture from anywhere.** Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>N</kbd>
-  over any app on Windows. On Android, use the home-screen widget, the
-  Quick Settings tile (it works over the lock screen), a hardware key or
-  **Share** from any app.
-- **Say it instead.** Hold the mic, speak and let go. The recording is kept
-  at once and its words follow. They are made on your own device by a
-  speech model that ships with the app, so nothing you say goes to a
-  speech service.
-- **Find it again.** Search runs on every key. Filter by the `#tags` you
-  write in your notes, and the list is grouped by when you wrote them. Under the list is a pile of sand with one grain for every thought
-  you have kept.
-- **Put it away without fear.** Archive or delete a note with one key or
-  one swipe, then **Undo** if you change your mind. A deleted note can be
-  brought back for thirty days.
-- **Attach anything.** Pictures, PDFs, sounds and videos open in a preview
-  inside the app, with zoom and swiping between files.
-- **Private by design.** Notes and files are encrypted on your device
-  before they leave it. The server stores data it cannot read. A new
-  device is let in by comparing a code with a device that is already
-  signed in, or by your 24-word recovery phrase.
-- **Yours to take.** Export every note as text, JSON or Markdown, with its
+### At your computer
+
+Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>N</kbd> over any app. A blank
+note opens, you type, you press <kbd>Esc</kbd> and you are back in what you
+were doing. There is nothing to name and nowhere to file it. Hold the
+shortcut to speak instead. Dirt waits in the tray, and the note is on your
+phone a moment later.
+
+### On your phone
+
+You don't need to open the app. Capture from the home-screen widget, the
+Quick Settings tile (over the lock screen too), a hardware key, or
+**Share** from any app. Hold the mic and speak: the recording is saved at
+once and turned into text on the phone itself, by a speech model that
+ships with Dirt. Your voice is never sent to a speech service. A second
+widget shows how many thoughts you have kept.
+
+### In the terminal
+
+```console
+$ dirt "the flaky test only fails when the cache is cold"
+$ git log -1 --format=%B | dirt add
+$ dirt search cache --json
+```
+
+The command line shares its notes and sign-in with the desktop app on the
+same computer. Because it is just a program, any AI agent you run on that
+computer, such as Claude Code, Cursor or a local model, can save a thought
+for you or read your recent notes with the same commands. Everything stays
+on your machine: the agent reads the notes there, not from a cloud memory
+service.
+
+## What every note gets
+
+- **Plain text and `#tags`.** Write `#tags` anywhere in a note and filter
+  by them later. There is no formatting to fuss with and no folders to
+  choose.
+- **Search on every key.** Matches are highlighted as you type, and the
+  list is grouped by when you wrote.
+- **Archive, delete, undo.** One key or one swipe puts a note away, and
+  **Undo** brings it back. A deleted note can be restored for thirty days.
+- **Files.** Attach pictures, PDFs, recordings and videos, and open them
+  in a preview inside the app.
+- **Offline first.** Every note is saved on the device before anything
+  else happens. Sync runs in the background and never makes you wait.
+- **End-to-end encryption.** Notes and files are encrypted before they
+  leave your device. A new device gets in by comparing a code with one
+  that is already signed in, or with your 24-word recovery phrase.
+- **Yours to take.** Export everything as JSON or Markdown, with the
   files, whenever you like.
-- **Works offline.** Everything is saved on the device first. Sync runs in
-  the background and never makes you wait.
+
+## What Dirt is not
+
+Dirt is where a thought lands, not where knowledge is organised. It has no
+notebooks, links or graph. If you keep a vault in another app, capture in
+Dirt and export the notes into the vault when you are ready. Dirt is not an
+AI memory service either: the server only ever holds ciphertext, so
+nothing outside your own devices can read or index your notes.
 
 ## Screenshots
 
@@ -99,18 +131,6 @@ faster than forgetting:
     <td align="center">Settings</td>
   </tr>
 </table>
-
-### Command line
-
-```console
-$ dirt "Call the dentist, reschedule to next Thursday"
-$ dirt list
- 1  01a2398e-74  Cabin weekend, things to remember #trip   2m ago  #trip
- 2  01a2398e-72  Pick up: oat milk, lemons, coffee bea...  5m ago
- 3  01a2398e-70  Wifi at the cabin: network CEDAR-5G, ...  9m ago
-$ dirt search garlic
-$ dirt edit 1
-```
 
 ## Download
 
