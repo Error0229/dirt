@@ -1,55 +1,167 @@
-# dirt
+<p align="center">
+  <img src="assets/brand/cairn.svg" width="96" height="96" alt="Dirt's icon: a clay grain falling onto two layers of sand">
+</p>
 
-> Do I Remember That? A cross-platform note-taking app focused on capturing
-> fleeting thoughts with under 2 seconds of friction.
+<h1 align="center">Dirt</h1>
 
-## Status
+<p align="center">
+  <strong>Do I Remember That?</strong><br>
+  Catch a thought in under two seconds, typed or said.<br>
+  Plain notes with <code>#tags</code>, synced between your computer and your phone, encrypted on your devices.
+</p>
 
-`main` holds two finished redesigns: the system's, in nine steps, and the
-desktop and Android apps' interface, in ten. A server runs it at
-`https://api.dirt.catjam.dev`. That server is the owner's own for now: its
-database is on a free plan that heavy use can suspend, so it is not yet
-offered to anyone else
-([docs/OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md)). What is left needs a
-person: the items of a checklist marked "Person", tried by hand on real
-devices ([docs/MANUAL_CHECKLIST.md](docs/MANUAL_CHECKLIST.md)), and an
-audit of how the apps use Dioxus, with three bugs to check and fix (issue
-#303).
+<p align="center">
+  <a href="https://github.com/Error0229/dirt/releases">Download</a> ·
+  <a href="https://dirt.catjam.dev">Website</a> ·
+  <a href="docs/SECURITY.md">Security</a> ·
+  <a href="docs/releases/0.1.0.md">Release notes</a>
+</p>
 
-**Releases.** Version 0.1.0 is for a few people, through GitHub Releases:
-the desktop app's installer and the CLI for Windows, and the Android app.
-There are no builds for macOS or Linux. How to install it, and what has
-not been tried by hand, are in
-[docs/releases/0.1.0.md](docs/releases/0.1.0.md); how a release is made, in
-[docs/RELEASING.md](docs/RELEASING.md).
+<p align="center">
+  <a href="https://github.com/Error0229/dirt/actions/workflows/ci.yml"><img src="https://github.com/Error0229/dirt/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/platforms-Windows%20%C2%B7%20Android%20%C2%B7%20CLI-6b5a4e" alt="Platforms: Windows, Android, CLI">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6b5a4e" alt="MIT licence"></a>
+</p>
 
-- **The system's design:**
-  [docs/plans/2026-11-10-system-redesign-design.md](docs/plans/2026-11-10-system-redesign-design.md),
-  built by
-  [docs/plans/2026-11-10-refactor-system-redesign-implementation-plan.md](docs/plans/2026-11-10-refactor-system-redesign-implementation-plan.md)
-- **The interface's design:** [docs/ui/design.md](docs/ui/design.md), with
-  a working mockup, [docs/ui/mockup.html](docs/ui/mockup.html), built by
-  [docs/plans/2026-11-16-interface-redesign-implementation-plan.md](docs/plans/2026-11-16-interface-redesign-implementation-plan.md)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/hero-dark.png">
+  <img src="docs/screenshots/hero-light.png" alt="Dirt on the desktop with a note open, beside the Android app's list of notes">
+</picture>
 
-**What it does.** Devices sign in through Clerk and sync their notes
-through the new server, which stores only ciphertext it cannot read. A
-second device is let into an account by comparing a short code with a
-device that is already in, or with the account's recovery phrase. A file
-attached to a note is encrypted on the device and kept in object storage
-the server only signs links for. Everything can be exported, notes and
-files, at any time. The desktop app, the Android app and the CLI are all on
-the new core.
+## Why Dirt
 
-**How it looks and feels.** A thought is typed on a page that is always
-there, or said aloud and turned into text on the device that heard it.
-Notes are archived rather than deleted, and both can be undone. Each note
-is a grain of sand, and under the list lies the pile they make. On the
-desktop, quick capture opens over any app from Ctrl Alt N; on Android, a
-capture sheet opens from a home-screen widget, the app's icon, a Quick
-Settings tile or a hardware key, over the lock screen too, and a second
-widget shows the pile. Files open in a preview inside the app.
-[docs/SECURITY.md](docs/SECURITY.md) says what is protected and what is not,
-and [docs/feature-parity.md](docs/feature-parity.md) what each client does.
+Most thoughts are lost in the few seconds it takes to open an app, find
+the right folder and start typing. Dirt is built so that capturing is
+faster than forgetting:
+
+- **A page that is always ready.** Open Dirt and start typing. The first
+  key makes the note and it saves itself as you go. No titles, folders or
+  formatting.
+- **Capture from anywhere.** Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>N</kbd>
+  over any app on Windows. On Android, use the home-screen widget, the
+  Quick Settings tile (it works over the lock screen), a hardware key or
+  **Share** from any app.
+- **Say it instead.** Hold the mic, speak and let go. The recording is kept
+  at once and its words follow. They are made on your own device by a
+  speech model that ships with the app, so nothing you say goes to a
+  speech service.
+- **Find it again.** Search runs on every key. Filter by the `#tags` you
+  write in your notes, and the list is grouped by when you wrote them. Under the list is a pile of sand with one grain for every thought
+  you have kept.
+- **Put it away without fear.** Archive or delete a note with one key or
+  one swipe, then **Undo** if you change your mind. A deleted note can be
+  brought back for thirty days.
+- **Attach anything.** Pictures, PDFs, sounds and videos open in a preview
+  inside the app, with zoom and swiping between files.
+- **Private by design.** Notes and files are encrypted on your device
+  before they leave it. The server stores data it cannot read. A new
+  device is let in by comparing a code with a device that is already
+  signed in, or by your 24-word recovery phrase.
+- **Yours to take.** Export every note as text, JSON or Markdown, with its
+  files, whenever you like.
+- **Works offline.** Everything is saved on the device first. Sync runs in
+  the background and never makes you wait.
+
+## Screenshots
+
+### Desktop
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/desktop-search.png" alt="Searching for 'cabin': the two matching notes, with the words highlighted"></td>
+    <td width="50%"><img src="docs/screenshots/desktop-settings.png" alt="Settings in the dark theme: theme, six accent colours, focus modes, text size and the quick-capture shortcut"></td>
+  </tr>
+  <tr>
+    <td align="center">Search as you type, with matches highlighted</td>
+    <td align="center">Light or dark, six accents, four focus modes</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/desktop-preview.png" alt="A picture attached to a note, open in the in-app preview"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">Files open in a preview inside the app</td>
+  </tr>
+</table>
+
+### Android
+
+<table>
+  <tr>
+    <td width="25%"><img src="docs/screenshots/android-list.png" alt="The Android app's list of notes in the light theme, with a picture thumbnail and tags"></td>
+    <td width="25%"><img src="docs/screenshots/android-note.png" alt="A note open on Android, with its attached picture below"></td>
+    <td width="25%"><img src="docs/screenshots/android-list-dark.png" alt="The list of notes in the dark theme"></td>
+    <td width="25%"><img src="docs/screenshots/android-settings.png" alt="Settings on Android: account, devices, sync, appearance and voice"></td>
+  </tr>
+  <tr>
+    <td align="center">Your notes</td>
+    <td align="center">A note and its file</td>
+    <td align="center">Dark theme</td>
+    <td align="center">Settings</td>
+  </tr>
+</table>
+
+### Command line
+
+```console
+$ dirt "Call the dentist, reschedule to next Thursday"
+$ dirt list
+ 1  01a2398e-74  Cabin weekend, things to remember #trip   2m ago  #trip
+ 2  01a2398e-72  Pick up: oat milk, lemons, coffee bea...  5m ago
+ 3  01a2398e-70  Wifi at the cabin: network CEDAR-5G, ...  9m ago
+$ dirt search garlic
+$ dirt edit 1
+```
+
+## Download
+
+Version 0.1.0 is the first release, for a small group of early users:
+
+| Platform | Download | Notes |
+|---|---|---|
+| Windows 10/11 (64-bit) | `Dirt-0.1.0-windows-x64-setup.exe` | Installs for you alone, no administrator needed. The installer is not signed yet, so SmartScreen asks you to confirm it. |
+| Android 7+ | `Dirt-0.1.0-android-arm64-v8a.apk` | Install from the browser. Adds two home-screen widgets and a Quick Settings tile. |
+| Command line (Windows) | `dirt-cli-0.1.0-windows-x64.zip` | `dirt.exe`. Shares notes and sign-in with the desktop app on the same computer. |
+
+All three are on the [Releases](https://github.com/Error0229/dirt/releases)
+page. The [release notes](docs/releases/0.1.0.md) explain installing step
+by step and list what has not been tried by hand yet. There are no builds
+for macOS or Linux, and no iOS app.
+
+> [!NOTE]
+> Dirt works fully without an account: notes stay on the device. The sync
+> server's database is on a free plan for now, so sync is not yet open to
+> the public ([docs/OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md)).
+
+## How it keeps your notes safe
+
+- **Local first.** Every note is saved to a SQLite database on your device
+  before anything else happens.
+- **End-to-end encrypted.** Each note is encrypted with XChaCha20-Poly1305
+  under an account key that only your devices hold. The server, and anyone
+  with access to it, sees only ciphertext.
+- **Merges, not conflicts.** Each note is a CRDT document, so edits made
+  on two offline devices are merged without losing either.
+- **No passwords to leak.** Sign-in goes through Clerk in your system
+  browser. After that each device uses its own token, kept in the
+  operating system's keychain.
+- **Recovery is up to you.** The 24-word recovery phrase is optional. If
+  you lose every device and the phrase, the notes cannot be recovered.
+  That is the price of a server that cannot read them.
+
+[docs/SECURITY.md](docs/SECURITY.md) explains what is protected, from whom,
+and what is not.
+
+---
+
+# For developers
+
+Dirt is written in Rust. It has one core shared by three clients: a
+[Dioxus](https://dioxuslabs.com) desktop app, a Dioxus Android app, and a
+CLI. The server is axum on Postgres. The project is also a system design
+case study. The full design is in
+[docs/plans/2026-11-10-system-redesign-design.md](docs/plans/2026-11-10-system-redesign-design.md)
+and the interface's design is in [docs/ui/design.md](docs/ui/design.md),
+with a working [mockup](docs/ui/mockup.html).
 
 ## Workspace layout
 
@@ -254,6 +366,15 @@ bash .github/scripts/security-guard.sh   # secret-leak guardrails
 
 The store's two-process tests start copies of the test program as worker
 processes, so they run wherever `cargo test` does.
+
+## Project status
+
+`main` holds two finished redesigns: the system's, in nine steps, and the
+desktop and Android apps' interface, in ten. What is left needs a person:
+the items of [docs/MANUAL_CHECKLIST.md](docs/MANUAL_CHECKLIST.md) marked
+"Person", tried by hand on real devices, and an audit of how the apps use
+Dioxus (issue #303). How a release is made is in
+[docs/RELEASING.md](docs/RELEASING.md).
 
 ## Documentation
 
