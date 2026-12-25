@@ -1968,6 +1968,20 @@
     if (first) first.focus({ preventScroll: true });
   }
   document.addEventListener('contextmenu', openMenu);
+  // On Android a long press in a text field is the system's: the word is
+  // selected and Android's own bar comes over it (Cut, Copy, Paste, Select
+  // all). Its web view asks the page first, with this event, and shows no
+  // bar when the event is cancelled. Dioxus cancels every one of them in a
+  // release build, from a listener on the document that is there before this
+  // script (0.1.0 had no bar for it). So one from a text field stops here,
+  // at the root, on its way up to the document. Every listener of this
+  // script's on the document has nothing to do for it.
+  //
+  // Dioxus's `with_disable_context_menu(false)` is not the way: it also
+  // turns the web view's debugging on, in a release build too.
+  document.documentElement.addEventListener('contextmenu', event => {
+    if (touchUi() && isField(event.target)) event.stopPropagation();
+  });
   document.addEventListener('pointerdown', event => {
     const menu = menuOf();
     if (menu && menu.classList.contains('on') && !menu.contains(event.target)) closeMenu(false);

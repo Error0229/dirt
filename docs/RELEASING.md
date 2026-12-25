@@ -11,7 +11,7 @@ installer unsigned, the Android app signed with a key of its own.
 |---|---|---|
 | `Dirt-<version>-windows-x64-setup.exe` | `dx bundle --release --package-types nsis`, from `crates/dirt-desktop` | The desktop app with voice (the speech model inside), for the person installing it, into `%LOCALAPPDATA%\Programs\Dirt`. Unsigned. The script is `crates/dirt-desktop/installer/dirt.nsi.hbs` |
 | `dirt-cli-<version>-windows-x64.zip` | `cargo build -p dirt-cli --release` | `dirt.exe`, `LICENSE` and `THIRD_PARTY_LICENSES.txt` |
-| `Dirt-<version>-android-arm64-v8a.apk` | `dx build --platform android --release --target aarch64-linux-android`, signed again with the release key by `apksigner` | `dev.catjam.dirt`, versionCode 1. 64-bit ARM phones only |
+| `Dirt-<version>-android-arm64-v8a.apk` | `dx build --platform android --release --target aarch64-linux-android`, signed again with the release key by `apksigner` | `dev.catjam.dirt`. 64-bit ARM phones only |
 | `SHA256SUMS` | The workflow | The SHA-256 of each asset |
 | `LICENSE`, `THIRD_PARTY_NOTICES.md`, `THIRD_PARTY_LICENSES.txt` | The repository | What Dirt is under; the works it ships from others, with where each came from; and the full text of each one's licence (the speech model's CC BY 4.0 among them) |
 
@@ -76,10 +76,11 @@ is built.
    it; Android's versionName is it), write `docs/releases/<version>.md`, and
    merge both. The release's pull request runs the dry run: wait for it to
    pass.
-2. Android's versionCode is written by `dx` as 1, and Android installs an
-   update over an app only with a higher one. Before a second Android
-   release, make the build give a higher versionCode (dx 0.7 has no
-   setting for it): this is to be settled before 0.2.0.
+2. Android's versionCode needs nothing done. `dx` 0.7 writes 1 for every
+   version, so the workflow writes it again from the version and builds the
+   APK once more (`.github/scripts/android-version-code.sh`): 0.1.1 is 101,
+   0.2.0 is 200, 1.4.12 is 10412. 0.1.0 went out as 1. The minor and the
+   patch number must stay under 100.
 3. Tag the merge and push the tag:
 
    ```bash

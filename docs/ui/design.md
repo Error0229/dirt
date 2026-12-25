@@ -498,6 +498,13 @@ Tooltips replace on-screen labels and explanations.
 - On Android, a long press on an icon shows the same text, as Android's own
   tooltips do: when Android itself takes the press for a long one, and for
   1.5 s. The press that showed it does not also press the button.
+- On Android, a long press in a text field is Android's: it selects the word
+  and brings up its bar of Cut, Copy, Paste and Select all. A web view asks
+  the page first, with the event a browser's menu asks with, and Dioxus
+  cancels that event everywhere in a release build; `dirt-ui`'s script keeps
+  it from Dioxus for a text field, and for nothing else. Letting the menu
+  through in Dioxus's settings instead is not done: it also opens the web
+  view, and the notes in it, to a debugger over USB.
 - Keyboard focus shows it as a hover does, since a shortcut is written
   nowhere else.
 

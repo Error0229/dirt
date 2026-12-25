@@ -36,7 +36,7 @@ vercel_runtime = { version = "2", features = ["axum"] }
 workspace = true
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/Error0229/dirt"

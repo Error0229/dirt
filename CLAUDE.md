@@ -21,7 +21,7 @@ What is left:
 
 - The items of `docs/MANUAL_CHECKLIST.md` marked "Person": a real microphone, real phones, TalkBack and Narrator, WebKit on macOS and Linux, release builds, and whatever acts on somebody's screen.
 - The short list at the end of `docs/OWNER_DECISIONS.md`.
-- Version 0.1.0: the release workflow makes a draft GitHub Release from a tag `v0.1.0`; trying its builds by hand and publishing it are the owner's (`docs/RELEASING.md`).
+- Each release: the workflow makes a draft GitHub Release from a `v<version>` tag; trying its builds by hand and publishing it are the owner's (`docs/RELEASING.md`).
 
 ## The system: standing rules
 
@@ -172,8 +172,9 @@ node --test tools/motion/test/analyse.test.mjs tools/motion/test/page.test.mjs
 
 # dirt-ui's script in a headless Edge or Chrome (skipped where neither is
 # installed): Settings opened again takes the pointer; the file preview's
-# zoom and step. One file at a time
-node --test --test-concurrency=1 crates/dirt-ui/tests/js/modal.test.mjs crates/dirt-ui/tests/js/preview.test.mjs
+# zoom and step; Android's bar over a long press in a text field. One file
+# at a time
+node --test --test-concurrency=1 crates/dirt-ui/tests/js/modal.test.mjs crates/dirt-ui/tests/js/preview.test.mjs crates/dirt-ui/tests/js/longpress.test.mjs
 
 # List Makefile shortcuts
 make help
