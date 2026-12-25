@@ -7,7 +7,8 @@ android_main_activity = "android/MainActivity.kt"
 # which development builds before 0.1.0 had: Android holds the two as two
 # apps (docs/releases/0.1.0.md). The app shortcuts name it
 # (`dirt_shortcuts.xml`, held to it by `tests/android_package.rs`). The
-# version Android shows is the crate's; `dx` writes versionCode 1.
+# version Android shows is the crate's; `dx` writes versionCode 1, which the
+# release workflow raises (.github/scripts/android-version-code.sh).
 #
 # A release build is signed when `[bundle.android]` is added here with a
 # keystore, which only the release workflow does (docs/RELEASING.md).

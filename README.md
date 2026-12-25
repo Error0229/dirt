@@ -14,7 +14,7 @@
   <a href="https://github.com/Error0229/dirt/releases">Download</a> ·
   <a href="https://dirt.catjam.dev">Website</a> ·
   <a href="docs/SECURITY.md">Security</a> ·
-  <a href="docs/releases/0.1.0.md">Release notes</a>
+  <a href="docs/releases/0.1.1.md">Release notes</a>
 </p>
 
 <p align="center">
@@ -134,17 +134,18 @@ nothing outside your own devices can read or index your notes.
 
 ## Download
 
-Version 0.1.0 is the first release, for a small group of early users:
+Version 0.1.1 is an early release, for a small group of users:
 
 | Platform | Download | Notes |
 |---|---|---|
-| Windows 10/11 (64-bit) | `Dirt-0.1.0-windows-x64-setup.exe` | Installs for you alone, no administrator needed. The installer is not signed yet, so SmartScreen asks you to confirm it. |
-| Android 7+ | `Dirt-0.1.0-android-arm64-v8a.apk` | Install from the browser. Adds two home-screen widgets and a Quick Settings tile. |
-| Command line (Windows) | `dirt-cli-0.1.0-windows-x64.zip` | `dirt.exe`. Shares notes and sign-in with the desktop app on the same computer. |
+| Windows 10/11 (64-bit) | `Dirt-0.1.1-windows-x64-setup.exe` | Installs for you alone, no administrator needed. The installer is not signed yet, so SmartScreen asks you to confirm it. |
+| Android 7+ | `Dirt-0.1.1-android-arm64-v8a.apk` | Install from the browser. Adds two home-screen widgets and a Quick Settings tile. |
+| Command line (Windows) | `dirt-cli-0.1.1-windows-x64.zip` | `dirt.exe`. Shares notes and sign-in with the desktop app on the same computer. |
 
 All three are on the [Releases](https://github.com/Error0229/dirt/releases)
-page. The [release notes](docs/releases/0.1.0.md) explain installing step
-by step and list what has not been tried by hand yet. There are no builds
+page. The release notes ([0.1.1](docs/releases/0.1.1.md),
+[0.1.0](docs/releases/0.1.0.md)) explain installing step by step and list
+what has not been tried by hand yet. There are no builds
 for macOS or Linux, and no iOS app.
 
 > [!NOTE]

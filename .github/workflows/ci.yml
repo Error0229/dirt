@@ -263,9 +263,10 @@ jobs:
 
       # dirt-ui's own script in a real browser: Settings opened again
       # takes the pointer (design 6.9); the file preview's zoom and step
-      # (6.16). One file at a time: two browsers at once upset the timing
+      # (6.16); Android's bar over a long press in a field (4.5). One
+      # file at a time: two browsers at once upset the timing
       - name: Test dirt-ui's script
-        run: node --test --test-concurrency=1 crates/dirt-ui/tests/js/modal.test.mjs crates/dirt-ui/tests/js/preview.test.mjs
+        run: node --test --test-concurrency=1 crates/dirt-ui/tests/js/modal.test.mjs crates/dirt-ui/tests/js/preview.test.mjs crates/dirt-ui/tests/js/longpress.test.mjs
 
   build:
     name: Build

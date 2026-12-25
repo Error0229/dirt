@@ -32,6 +32,7 @@ on:
     paths:
       - .github/workflows/release.yml
       - .github/scripts/sign-apk.sh
+      - .github/scripts/android-version-code.sh
       - Cargo.lock
       - crates/*/Cargo.toml
       - crates/dirt-desktop/Dioxus.toml
@@ -357,9 +358,14 @@ jobs:
       - name: Build the APK
         run: |
           dx build --platform android --package dirt-mobile --target aarch64-linux-android --release
-          built=target/dx/dirt-mobile/release/android/app/app/build/outputs/apk/release/app-release.apk
+          # dx writes versionCode 1 for every version; an update needs a
+          # higher one than the app it goes over.
+          project=target/dx/dirt-mobile/release/android/app
+          code=$(bash .github/scripts/android-version-code.sh "$project" "$VERSION")
+          built="$project/app/build/outputs/apk/release/app-release.apk"
           test -f "$built"
           echo "BUILT_APK=$built" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$code" >> "$GITHUB_ENV"
 
       - name: Forget the build's key
         if: always()
@@ -392,8 +398,8 @@ jobs:
         run: |
           apk="$APK"
           badging=$("$BUILD_TOOLS/aapt2" dump badging "$apk")
-          echo "$badging" | grep -q "^package: name='dev.catjam.dirt' versionCode='1' versionName='$VERSION'" \
-            || { echo "::error::Not dev.catjam.dirt $VERSION (versionCode 1)"; echo "$badging" | head -n 3; exit 1; }
+          echo "$badging" | grep -q "^package: name='dev.catjam.dirt' versionCode='$VERSION_CODE' versionName='$VERSION'" \
+            || { echo "::error::Not dev.catjam.dirt $VERSION (versionCode $VERSION_CODE)"; echo "$badging" | head -n 3; exit 1; }
           echo "$badging" | grep -q "^application-label:'Dirt'" || { echo "::error::The app is not named Dirt"; exit 1; }
           if echo "$badging" | grep -q "application-debuggable"; then echo "::error::The APK is debuggable"; exit 1; fi
           echo "$badging" | grep -q "^native-code: 'arm64-v8a'$" || { echo "::error::Not arm64-v8a alone"; echo "$badging" | grep native-code; exit 1; }
